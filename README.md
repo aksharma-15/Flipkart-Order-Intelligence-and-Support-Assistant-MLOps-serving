@@ -1,5 +1,5 @@
-# Flipkart-Order-Intelligence-and-Support-Assistant
-IITP Capstone project
+# Flipkart-Order-Intelligence-and-Support-Assistant-MLOps-serving
+An extended standalone project of my IITP Capstone project based on [Flipkart-Order-Intelligence-and-Support-Assistant](https://github.com/aksharma-15/Flipkart-Order-Intelligence-and-Support-Assistant.git). This repository includes everything from the above mentioned repo with an extended MLOps serving and experiment tracking component.
 
 
 # Part 1 -- Return-Risk Scoring Pipeline
