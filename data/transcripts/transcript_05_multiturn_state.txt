@@ -1,0 +1,25 @@
+=== Part 3 Multiturn State Preservation ===
+Scenario ID: transcript_05_multiturn_state
+
+Turn 1 User: What is the international airline ticket warranty coverage for order 10423?
+Agent Structured Response:
+{
+  "answer": "I'm sorry, I couldn't find a grounded policy in the knowledge base for that request. Please rephrase or contact Flipkart support.",
+  "source": "policy_kb",
+  "confidence": 0.0,
+  "intent": "policy",
+  "similarity_distance": 1.48
+}
+Active Memory State: {"order_id": "10423", "last_intent": "policy"}
+--------------------------------------------------
+
+Turn 2 User: Can you evaluate the return risk for this order?
+Agent Structured Response:
+{
+  "answer": "Return risk is Medium (probability 0.50; threshold t*_rf=0.44).",
+  "source": "return_risk_tool",
+  "confidence": 0.9,
+  "intent": "risk"
+}
+Active Memory State: {"order_id": "10423", "last_intent": "risk"}
+--------------------------------------------------

@@ -1,0 +1,35 @@
+# FastAPI service image for the Flipkart Order Intelligence & Support Assistant.
+# CPU-only torch is sufficient for inference; the model artifacts are copied in.
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    FLIPKART_MLFLOW_TRACKING_URI=sqlite:///mlflow.db \
+    FLIPKART_DEVICE=cpu
+
+WORKDIR /app
+
+# System libs needed by torchvision / Pillow image decoding.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gcc g++ libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+# Application + artifacts (models and data are required at runtime).
+COPY app ./app
+COPY src ./src
+COPY pipelines ./pipelines
+COPY data ./data
+COPY models ./models
+COPY README.md ./
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)"
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port 8000"]

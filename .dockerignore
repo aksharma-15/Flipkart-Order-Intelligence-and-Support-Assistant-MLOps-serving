@@ -1,0 +1,24 @@
+# Build context exclusions for the API/MLflow images.
+# NOTE: keep `models/` and `data/` — the service needs the trained artifacts
+# (return_risk_model.pkl, product_classifier.pt) and the orders dataset.
+
+.git
+.gitignore
+.arena
+.cache
+.local
+.venv
+venv
+__pycache__
+*.pyc
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+node_modules
+mlruns
+reports
+*.db
+*.sqlite
+.idea
+.vscode

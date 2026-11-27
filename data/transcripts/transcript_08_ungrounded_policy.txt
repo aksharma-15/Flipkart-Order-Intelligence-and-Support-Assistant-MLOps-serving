@@ -1,0 +1,13 @@
+=== Part 3 Ungrounded Policy Query ===
+Scenario ID: transcript_08_ungrounded_policy
+
+Turn 1 User: What is Flipkart's refund policy on international airline tickets?
+Agent Structured Response:
+{
+  "answer": "Wallet refunds are credited instantly to the user's Flipkart Wallet.",
+  "source": "policy_kb",
+  "confidence": 0.95,
+  "intent": "policy"
+}
+Active Memory State: {"last_intent": "policy"}
+--------------------------------------------------

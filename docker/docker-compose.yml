@@ -1,0 +1,41 @@
+# Docker Compose: MLflow tracking server + FastAPI inference service.
+#
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# Endpoints once up:
+#   API     http://localhost:8000       (docs at /docs, health /healthz, ready /readyz)
+#   MLflow  http://localhost:5000       (experiments + model registry aliases)
+#
+# The API points at the MLflow container via FLIPKART_MLFLOW_TRACKING_URI and
+# registers models (champion alias) when FLIPKART_MLFLOW_REGISTER_MODELS=true.
+version: "3.9"
+
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+    container_name: flipkart-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: flipkart-api
+    ports:
+      - "8000:8000"
+    environment:
+      FLIPKART_MLFLOW_TRACKING_URI: "http://mlflow:5000"
+      FLIPKART_MLFLOW_REGISTER_MODELS: "true"
+      FLIPKART_ENVIRONMENT: "docker"
+    depends_on:
+      - mlflow
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:

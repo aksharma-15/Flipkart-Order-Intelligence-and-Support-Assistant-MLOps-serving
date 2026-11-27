@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------------------
+# Flipkart Order Intelligence & Support Assistant — dependencies
+# ---------------------------------------------------------------------------
+# Pinned carefully: Part 1-3 training/inference run on CPU; the API + MLflow
+# layers are additive and never break the original notebooks.
+
+# --- Data / ML (Parts 1-3) ---
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+joblib
+torch
+torchvision
+Pillow
+sentence-transformers
+faiss-cpu
+langgraph
+
+# --- API + serving (new MLOps layer) ---
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+pydantic-settings>=2.1
+python-multipart>=0.0.9
+
+# --- Experiment tracking / registry (graceful when server is absent) ---
+mlflow
+
+# --- Tests ---
+pytest>=8.0
+httpx>=0.27
