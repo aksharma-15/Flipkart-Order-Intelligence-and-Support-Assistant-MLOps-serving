@@ -273,9 +273,8 @@ The retrieval system uses a document-level evaluation strategy. Queries retrieve
 
 ---
 
----
 
-# MLOps Structure, Serving & Verification
+# Part 4: MLOps Structure, Serving & Verification
 
 The repository now ships a production-ready **FastAPI + Docker + MLflow** serving layer that
 wraps the validated Parts 1-3 artifacts **without modifying any notebook, dataset, or model file**.
